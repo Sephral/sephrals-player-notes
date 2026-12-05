@@ -23,6 +23,7 @@ import { openOrphanCleanupDialog, promptExportNotes, promptImportNotes } from ".
 import { promptNoteEditor } from "./quick-note-dialog.js";
 import { PlayerActorNotesApp } from "./actor-notes-app.js";
 import { countFeature } from "./usage.mjs";
+import { renderTip } from "./tips.mjs";
 import { addSettingsGear, localize, renderAppTemplate, resolveActorUuidSync, tagOptions } from "./utils.js";
 import { getSavedWindowPosition, observeApplicationGeometry } from "./window-state.js";
 
@@ -151,6 +152,7 @@ export class PlayerNotesDashboardApp extends foundry.applications.api.Applicatio
   async _onRender(context, options) {
     await super._onRender(context, options);
     if (!this.isSample) observeApplicationGeometry(this, "dashboard");
+    renderTip(this.element.querySelector(".window-content"), MODULE_ID, { app: this });
     this.#bindListeners();
   }
 

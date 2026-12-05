@@ -67,6 +67,7 @@ Right click a chat message and choose *Note for the Character*. The module takes
 
 * *Sephral’s Modules* opens the window for all of Sephral’s modules in the world, see [Sephral’s Modules](#sephrals-modules).
 * *Sephral’s Player Notes* opens the dashboard.
+* *Show tips (Did you know?)* shows a short tip at the top of the dashboard about a feature this browser has not used yet in this world, for example the note from a chat message or the export. *Show me* points at the button, the arrow shows the next tip, the cross hides a tip for good, *No tips* switches the line off. Personal setting, on by default. Nothing is sent anywhere.
 * *Run self test* checks the stored notes, the windows and the buttons.
 * *Save debug file* saves a file for bug reports, see [Debug file](#debug-file).
 * *Actor Directory button*, *Actor Directory indicators*, *Token indicators*, *Token HUD button* and *Actor sheet header buttons* switch the buttons and indicators the GM sees. The Token HUD button has its own setting. A world that had switched the token indicators off keeps the HUD button off after the update. *Actor sheet header buttons* controls the Player Notes entry in the sheet's window menu. World settings, all on by default.

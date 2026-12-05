@@ -1,6 +1,7 @@
 import { MODULE_ID, NOTE_PRIORITIES, NOTE_STATUSES, NOTE_VISIBILITY } from "./constants.js";
 import { createNoteForActor, getAvailableTags, updateNoteForActor } from "./note-repository.js";
 import { countFeature } from "./usage.mjs";
+import { tipUsed } from "./tips.mjs";
 import { format, formatDateTime, getSelectedTokenActors, getUserDisplayName, localize, parseTagsInput, tagOptions } from "./utils.js";
 import { getSavedWindowPosition, saveDialogGeometryFromButton } from "./window-state.js";
 
@@ -130,6 +131,7 @@ export async function promptNoteEditor({ actor, note = null, quick = false, pref
   }
   const created = await createNoteForActor(actor, response);
   countFeature(MODULE_ID, "noteCreate");
+  tipUsed(MODULE_ID, "noteCreate");
   return created;
 }
 

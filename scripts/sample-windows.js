@@ -11,6 +11,7 @@ import { buildPrepMarkdown, exportDialogContent, importFileContent, importPrevie
 import { createDirectoryButtonRow, createDirectoryIndicator, createHudButton, headerEntryLabelFor, reminderContent, TOKEN_INDICATOR_STYLES } from "./entry-points.js";
 import { getTrackedActorSummaries } from "./note-repository.js";
 import { getActorImage, localize, summarizeCounts, tagOptions } from "./utils.js";
+import { tipListHtml } from "./tips.mjs";
 import { markSample, openSampleDialog, openSampleHtml, openSampleText, sampleBlocked, sampleCast, sampleId } from "./samples.mjs";
 
 // Buttons of the two windows that only look: switch a tab, fold a long note open and shut.
@@ -499,7 +500,8 @@ export function sampleWindows() {
     entry("import-file", "SPN.Sample.ImportFile", () => openImportFile()),
     entry("import-preview", "SPN.Sample.ImportPreview", () => openImportPreview()),
     entry("orphans", "SPN.Sample.Orphans", () => openOrphans()),
-    entry("entry-points", "SPN.Sample.EntryPoints", () => openEntryPoints())
+    entry("entry-points", "SPN.Sample.EntryPoints", () => openEntryPoints()),
+    entry("tips", "SPN.Sample.Tips", () => openSampleHtml({ moduleId: MODULE_ID, id: "tips", title: localize("SPN.Sample.Tips"), width: 560, body: tipListHtml(MODULE_ID) }))
   ];
 }
 

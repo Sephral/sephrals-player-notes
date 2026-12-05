@@ -20,6 +20,7 @@ import {
 } from "./note-repository.js";
 import { duplicateSignature, normalizeNote, notesLikelyDuplicate } from "./note-model.js";
 import { countFeature } from "./usage.mjs";
+import { tipUsed } from "./tips.mjs";
 import {
   cloneData,
   downloadData,
@@ -259,6 +260,7 @@ export async function promptExportNotes(filteredActorUuids = null) {
 
   const actorUuids = flattenActorSelection(response.scope, filteredActorUuids, response.selectedActorUuids);
   countFeature(MODULE_ID, "notesExport");
+  tipUsed(MODULE_ID, "notesExport");
   if (response.exportType === "markdown") return exportSessionPrepMarkdown({ actorUuids });
   return exportNotesJson({ actorUuids, statusFilter: response.statusFilter });
 }
@@ -516,6 +518,7 @@ export async function promptImportNotes() {
   if (!decision || decision === "cancel") return null;
   await applyImportPreview(preview, decision);
   countFeature(MODULE_ID, "notesImport");
+  tipUsed(MODULE_ID, "notesImport");
   return preview;
 }
 

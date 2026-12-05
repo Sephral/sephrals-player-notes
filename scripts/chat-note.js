@@ -1,6 +1,7 @@
 import { MODULE_ID } from "./constants.js";
 import { promptNoteEditor } from "./quick-note-dialog.js";
 import { countFeature } from "./usage.mjs";
+import { tipUsed } from "./tips.mjs";
 import { escapeHtml, format, isGM, localize, resolveElement } from "./utils.js";
 
 // The longest text taken over from a message, and the longest title made from it.
@@ -139,6 +140,7 @@ export async function noteFromChatMessage(message) {
   const note = await promptNoteEditor({ actor, prefill: buildDraft(message) });
   if (!note) return null;
   countFeature(MODULE_ID, "noteFromChat");
+  tipUsed(MODULE_ID, "noteFromChat");
   ui.notifications?.info(format("SPN.ChatNote.Saved", { name: actor.name }));
   return note;
 }

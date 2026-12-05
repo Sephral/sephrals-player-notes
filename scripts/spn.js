@@ -11,6 +11,8 @@ import { activateMessageLinks, registerChatContextEntry } from "./chat-note.js";
 import { registerDebug } from "./debug.js";
 import { saveDebugFile } from "./debug-file.mjs";
 import { registerHubModule } from "./hub.mjs";
+import { registerTips, tipUsed } from "./tips.mjs";
+import { dashboardTips } from "./dashboard-tips.js";
 import { PlayerNotesDashboardApp } from "./dashboard-app.js";
 import { openOrphanCleanupDialog } from "./import-export.js";
 import {
@@ -134,7 +136,10 @@ async function quickNoteForSelectedTokens() {
     return false;
   }
   const note = await promptQuickNoteForActors(actors);
-  if (note) countFeature(MODULE_ID, 'quickNote');
+  if (note) {
+    countFeature(MODULE_ID, 'quickNote');
+    tipUsed(MODULE_ID, 'quickNote');
+  }
   await refreshOpenApps();
   return true;
 }
@@ -364,6 +369,7 @@ async function showSessionReminderPopup() {
 
 Hooks.once('init', () => {
   registerHubModule({ moduleId: MODULE_ID, tested: TESTED_VERSIONS });
+  registerTips(MODULE_ID, dashboardTips({ sheetButtons: () => getSetting(SETTINGS.ACTOR_SHEET_BUTTONS, true) !== false }));
   registerTemplateLocalization();
   void loadModuleTranslations();
   registerSettings();

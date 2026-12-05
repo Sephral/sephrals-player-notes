@@ -227,5 +227,11 @@
   "SPN.Sample.PartHud": "Token HUD",
   "SPN.Sample.PartBadges": "Token badges",
   "SPN.Sample.PartSheet": "Entry in the sheet menu",
-  "SPN.Sample.PartContext": "Context menus"
+  "SPN.Sample.PartContext": "Context menus",
+  "SPN.Tips.chat": "Right click a chat message and choose \"Note for the Character\" to turn it into a note that links back to the message.",
+  "SPN.Tips.quick": "Select a token and press Ctrl+Alt+N for a quick note on its character.",
+  "SPN.Tips.export": "\"Export\" saves all notes as a JSON file or as Markdown text for preparing the next session.",
+  "SPN.Tips.import": "\"Import\" brings notes back from an export file, for example into a new world. A preview shows what will happen.",
+  "SPN.Tips.sheet": "The \"Notes\" button in the title bar of an actor sheet opens the notes of that character, where you add new ones.",
+  "SPN.Sample.Tips": "Tips (Did you know?)"
 }

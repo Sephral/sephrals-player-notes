@@ -227,5 +227,11 @@
   "SPN.Sample.PartHud": "Token HUD",
   "SPN.Sample.PartBadges": "Marker am Token",
   "SPN.Sample.PartSheet": "Eintrag im Bogenmenü",
-  "SPN.Sample.PartContext": "Kontextmenüs"
+  "SPN.Sample.PartContext": "Kontextmenüs",
+  "SPN.Tips.chat": "Rechtsklick auf eine Chatnachricht und „Notiz für den Charakter“ macht daraus eine Notiz, die auf die Nachricht verweist.",
+  "SPN.Tips.quick": "Wähle einen Token aus und drücke Strg+Alt+N für eine Schnellnotiz zu seiner Figur.",
+  "SPN.Tips.export": "„Exportieren“ sichert alle Notizen als JSON-Datei oder als Markdown-Text für die Vorbereitung der nächsten Sitzung.",
+  "SPN.Tips.import": "„Importieren“ holt Notizen aus einer Exportdatei zurück, zum Beispiel in eine neue Welt. Eine Vorschau zeigt, was passiert.",
+  "SPN.Tips.sheet": "Der Knopf „Notizen“ in der Titelleiste eines Akteursbogens öffnet die Notizen dieser Figur, dort legst du neue an.",
+  "SPN.Sample.Tips": "Tipps (Wusstest du?)"
 }
