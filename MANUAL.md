@@ -82,7 +82,7 @@ Right click a chat message and choose *Note for the Character*. The module takes
 
 For bug reports, the GM saves one file about all of Sephral’s modules in this world: `Save debug file` in the module settings, or `Save Debug File (Sephral’s Modules)` in the context menu of a chat message. It holds the versions of Foundry, the system and the active modules, the settings of the modules and what they recorded, for Player Notes how many notes the characters have per status and visibility, the tracked characters, the custom tags and the orphaned notes, counted only. The text of the notes is left out. Macros call `game.modules.get("sephrals-player-notes").api.saveDebugFile()`.
 
-The file contains chat text and whispers. Check it before you share it.
+It starts with a short summary and also lists where the world runs, the errors and warnings of the session from every source and the core and system settings the module depends on. The file contains chat text, whispers and error messages. Check it before you share it.
 
 ## Sephral’s Modules
 
