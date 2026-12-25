@@ -1,4 +1,5 @@
 import { MODULE_ID, SETTINGS, TESTED_VERSIONS } from "./constants.js";
+import { hasMenuTool } from "./menu.mjs";
 import { getActorNotes, getWorldStateSync } from "./note-repository.js";
 import { getSetting, setSetting } from "./settings.js";
 import { format, localize } from "./utils.js";
@@ -36,7 +37,7 @@ async function checkIntegrations() {
     check(!!ui.actors.element?.querySelector(".spn-directory-button"), "Directory");
   }
   const tokens = ui.controls?.controls?.tokens;
-  if (tokens?.tools) check(!!tokens.tools[DASHBOARD_TOOL], "Controls");
+  if (tokens?.tools) check(!!tokens.tools[DASHBOARD_TOOL] || hasMenuTool(DASHBOARD_TOOL), "Controls");
   return { problems, checks, actor };
 }
 

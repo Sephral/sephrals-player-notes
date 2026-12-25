@@ -146,6 +146,8 @@
   "SPN.Directory.Context.Hide": "In Player Notes ausblenden",
   "SPN.SceneTool.Dashboard": "Dashboard von Player Notes",
   "SPN.SceneTool.QuickNote": "Schnellnotiz",
+  "SPN.SceneTool.MenuNotes": "Notizen",
+  "SPN.SceneTool.MenuQuick": "Schnellnotiz",
   "SPN.ActorNotes.Title": "Player Notes",
   "SPN.ActorNotes.Empty": "Keine Notizen für diesen Akteur.",
   "SPN.ActorNotes.Filter.All": "Alle",

@@ -11,6 +11,7 @@ import { activateMessageLinks, registerChatContextEntry } from "./chat-note.js";
 import { registerDebug } from "./debug.js";
 import { saveDebugFile } from "./debug-file.mjs";
 import { registerHubModule } from "./hub.mjs";
+import { registerTools } from "./menu.mjs";
 import { registerTips, tipUsed } from "./tips.mjs";
 import { dashboardTips } from "./dashboard-tips.js";
 import { PlayerNotesDashboardApp } from "./dashboard-app.js";
@@ -369,6 +370,12 @@ async function showSessionReminderPopup() {
 
 Hooks.once('init', () => {
   registerHubModule({ moduleId: MODULE_ID, tested: TESTED_VERSIONS });
+  registerTools(MODULE_ID, {
+    tools: [
+      { control: DASHBOARD_TOOL, title: () => localize('SPN.SceneTool.MenuNotes'), category: 'lookup', order: 30, pin: 'gm' },
+      { control: QUICK_NOTE_TOOL, title: () => localize('SPN.SceneTool.MenuQuick'), category: 'lookup', order: 40 }
+    ]
+  });
   registerTips(MODULE_ID, dashboardTips({ sheetButtons: () => getSetting(SETTINGS.ACTOR_SHEET_BUTTONS, true) !== false }));
   registerTemplateLocalization();
   void loadModuleTranslations();
