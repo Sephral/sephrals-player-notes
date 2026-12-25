@@ -2,7 +2,7 @@ import { MODULE_ID, NOTE_PRIORITIES, NOTE_STATUSES, NOTE_VISIBILITY } from "./co
 import { createNoteForActor, getAvailableTags, updateNoteForActor } from "./note-repository.js";
 import { countFeature } from "./usage.mjs";
 import { tipUsed } from "./tips.mjs";
-import { format, formatDateTime, getSelectedTokenActors, getUserDisplayName, localize, parseTagsInput, tagOptions } from "./utils.js";
+import { format, formatDateTime, getSelectedTokenActors, getTagLabel, getUserDisplayName, localize, parseTagsInput, storedTags, tagOptions, uniqueStrings } from "./utils.js";
 import { getSavedWindowPosition, saveDialogGeometryFromButton } from "./window-state.js";
 
 function buildStatusOptions(selected) {
@@ -32,7 +32,7 @@ function readEditorForm(form) {
   return {
     title: String(data.get("title") ?? "").trim(),
     body: String(data.get("body") ?? "").trim(),
-    tags: parseTagsInput(String(data.get("tags") ?? "")),
+    tags: storedTags(parseTagsInput(String(data.get("tags") ?? ""))),
     status: String(data.get("status") ?? NOTE_STATUSES.OPEN),
     priority: String(data.get("priority") ?? NOTE_PRIORITIES.NORMAL),
     visibility: NOTE_VISIBILITY.GM_ONLY
@@ -54,7 +54,7 @@ function renderEditorMetadata(note) {
 export function editorContent({ actor, note = null, initial, knownTagLabels = [] }) {
   return `
     <div class="spn-dialog">
-      <p class="spn-muted">${actor.name}</p>
+      <p class="spn-muted">${foundry.utils.escapeHTML(actor.name ?? "")}</p>
       ${renderEditorMetadata(note)}
       <div class="spn-dialog__grid">
         <label>
@@ -63,7 +63,7 @@ export function editorContent({ actor, note = null, initial, knownTagLabels = []
         </label>
         <label>
           <span>${localize("SPN.Label.Tags")}</span>
-          <input type="text" name="tags" value="${foundry.utils.escapeHTML((initial.tags ?? []).join(", "))}" placeholder="${foundry.utils.escapeHTML(knownTagLabels.join(", "))}">
+          <input type="text" name="tags" value="${foundry.utils.escapeHTML(uniqueStrings((initial.tags ?? []).map((tag) => getTagLabel(tag))).join(", "))}" placeholder="${foundry.utils.escapeHTML(knownTagLabels.join(", "))}">
         </label>
         <label>
           <span>${localize("SPN.Label.Status")}</span>

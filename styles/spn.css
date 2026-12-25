@@ -85,11 +85,24 @@ body.theme-light .application:not(.themed) :is(.spn-app, .spn-dialog),
   flex: 0 0 auto;
 }
 
+/* Every field is as wide as its longest choice in the current language, the search takes what is left */
 .spn-toolbar__filters {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(105px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
   align-items: end;
+}
+
+.spn-toolbar__filters label {
+  flex: 1 1 auto;
+}
+
+.spn-toolbar__filters label:has(input[type="search"]) {
+  flex: 3 1 110px;
+}
+
+.spn-toolbar__filters label:has(select[name="actorFilter"]) {
+  max-width: 200px;
 }
 
 .spn-sidebar__actions,
@@ -199,8 +212,10 @@ body.theme-light .application:not(.themed) :is(.spn-app, .spn-dialog),
 
 .spn-sidebar__actor {
   display: grid;
-  grid-template-columns: 34px 1fr auto;
-  gap: 0.4rem;
+  grid-template:
+    "image name actions"
+    "image counts actions" / 32px minmax(0, 1fr) auto;
+  gap: 0 0.35rem;
   align-items: center;
   padding: 0.35rem;
   border-radius: 6px;
@@ -215,8 +230,42 @@ body.theme-light .application:not(.themed) :is(.spn-app, .spn-dialog),
   width: 34px;
   height: 34px;
   object-fit: cover;
+  object-position: top;
   border-radius: 6px;
   border: 1px solid var(--spn-border);
+}
+
+.spn-sidebar__actor img {
+  grid-area: image;
+  width: 32px;
+  height: 32px;
+}
+
+.spn-sidebar__name {
+  grid-area: name;
+}
+
+.spn-sidebar__counts {
+  grid-area: counts;
+  font-size: 0.8rem;
+}
+
+.spn-sidebar__name,
+.spn-sidebar__counts {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spn-sidebar__actor .spn-inline-actions {
+  grid-area: actions;
+  flex-wrap: nowrap;
+  gap: 0.2rem;
+}
+
+.spn-sidebar__eye {
+  width: 28px;
+  padding: 0;
 }
 
 .spn-sidebar__actor.is-hidden {
@@ -306,6 +355,11 @@ body.theme-light .application:not(.themed) :is(.spn-app, .spn-dialog),
 .spn-actor-header {
   flex: 0 0 auto;
   justify-content: space-between;
+}
+
+/* The name stands beside the picture, the buttons at the other end */
+.spn-actor-header > div:not(.spn-inline-actions) {
+  flex: 1;
 }
 
 .spn-actor-header h2 {
@@ -518,10 +572,6 @@ body.theme-light .application:not(.themed):has(.spn-dialog--export) .dialog-butt
 }
 
 @media (max-width: 920px) {
-  .spn-toolbar__filters {
-    grid-template-columns: repeat(2, minmax(120px, 1fr));
-  }
-
   .spn-dashboard__body {
     grid-template-columns: 1fr;
   }

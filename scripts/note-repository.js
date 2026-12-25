@@ -15,7 +15,8 @@ import {
   cloneData,
   debugLog,
   getActorImage,
-  normalizeText,
+  hasTag,
+  noteSearchText,
   prepareNoteForDisplay,
   resolveActorUuidSync,
   sortNotes,
@@ -162,10 +163,9 @@ export async function getAvailableTags() {
 function noteMatchesFilters(note, filters) {
   if (filters.statusFilter && filters.statusFilter !== "all" && note.status !== filters.statusFilter) return false;
   if (filters.priorityFilter && filters.priorityFilter !== "all" && note.priority !== filters.priorityFilter) return false;
-  if (filters.tagFilter && filters.tagFilter !== "all" && !(note.tags ?? []).some((tag) => normalizeText(tag) === normalizeText(filters.tagFilter))) return false;
+  if (filters.tagFilter && filters.tagFilter !== "all" && !hasTag(note.tags, filters.tagFilter)) return false;
   if (filters.search) {
-    const haystack = [note.title, note.body, ...(note.tags ?? [])].join(" ").toLowerCase();
-    if (!haystack.includes(filters.search.toLowerCase())) return false;
+    if (!noteSearchText(note).includes(filters.search.toLowerCase())) return false;
   }
   if (filters.hideArchived && note.status === NOTE_STATUSES.ARCHIVED) return false;
   if (filters.prepOnly) {

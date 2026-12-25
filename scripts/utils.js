@@ -213,10 +213,32 @@ export function getTagLabel(tag) {
   return key ? localize(key) : String(tag ?? "").trim();
 }
 
+/** One key per tag: a built-in tag typed by its name in the current language ("Schuld") counts as the built-in one ("debt"). */
+export function tagKey(tag) {
+  const text = normalizeText(tag);
+  if (BUILTIN_TAG_MAP.has(text)) return text;
+  return BUILTIN_TAGS.find((entry) => normalizeText(localize(entry.key)) === text)?.value ?? text;
+}
+
+/** Tags as they are stored: built-in ones by their key, so they follow the language of the reader, own ones as typed. */
+export function storedTags(tags) {
+  return uniqueStrings((tags ?? []).map((tag) => (BUILTIN_TAG_MAP.has(tagKey(tag)) ? tagKey(tag) : tag)));
+}
+
+export function hasTag(tags, wanted) {
+  const key = tagKey(wanted);
+  return (tags ?? []).some((tag) => tagKey(tag) === key);
+}
+
+/** What the search looks through: title, text and the tags as they are shown. */
+export function noteSearchText(note) {
+  return [note.title, note.body, ...(note.tags ?? []), ...(note.tags ?? []).map((tag) => getTagLabel(tag))].join(" ").toLowerCase();
+}
+
 export function tagOptions(customTags = []) {
   const builtin = BUILTIN_TAGS.map((entry) => ({ value: entry.value, label: localize(entry.key) }));
   const custom = uniqueStrings(customTags)
-    .filter((tag) => !BUILTIN_TAG_MAP.has(normalizeText(tag)))
+    .filter((tag) => !BUILTIN_TAG_MAP.has(tagKey(tag)))
     .map((tag) => ({ value: tag, label: tag }));
   return [...builtin, ...custom].sort((left, right) => left.label.localeCompare(right.label, game?.i18n?.lang ?? "en"));
 }
@@ -373,7 +395,7 @@ export async function prepareNoteForDisplay(note, actorData = {}) {
     resolveLabel: resolved ? localize("SPN.Button.Reopen") : localize("SPN.Button.Resolve"),
     statusClass: String(note.status ?? NOTE_STATUSES.OPEN),
     priorityClass: String(note.priority ?? NOTE_PRIORITIES.NORMAL),
-    tags: (note.tags ?? []).map((tag) => getTagLabel(tag)),
+    tags: uniqueStrings((note.tags ?? []).map((tag) => getTagLabel(tag))),
     bodyKey,
     bodyLineCount,
     bodyCollapsible,

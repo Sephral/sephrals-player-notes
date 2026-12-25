@@ -54,13 +54,11 @@
         {{#each recoveryActorSummaries}}
         <div class="spn-sidebar__actor {{#if this.active}}is-active{{/if}} {{#if this.hidden}}is-hidden{{/if}}" data-actor-uuid="{{this.actorUuid}}">
           <img src="{{this.actorImg}}" alt="{{this.actorName}}">
-          <div>
-            <div><strong>{{this.actorName}}</strong></div>
-            <div class="spn-muted">{{this.counts.open}} {{spnLocalize "SPN.Status.Open"}} | {{this.counts.nextSession}} {{spnLocalize "SPN.Status.NextSession"}}{{#if this.hidden}} | {{spnLocalize "SPN.Button.Hidden"}}{{/if}}</div>
-          </div>
+          <strong class="spn-sidebar__name" title="{{this.actorName}}">{{this.actorName}}</strong>
+          <div class="spn-sidebar__counts spn-muted">{{this.counts.open}} {{spnLocalize "SPN.Status.Open"}} | {{this.counts.nextSession}} {{spnLocalize "SPN.Status.NextSession"}}</div>
           <div class="spn-inline-actions">
             <span class="spn-badge">{{this.counts.total}}</span>
-            <button type="button" data-action="toggle-track" data-actor-uuid="{{this.actorUuid}}" data-hidden="{{this.hidden}}" title="{{#if this.hidden}}{{spnLocalize "SPN.Tooltip.ShowActor"}}{{else}}{{spnLocalize "SPN.Tooltip.HideActor"}}{{/if}}">{{#if this.hidden}}{{spnLocalize "SPN.Button.Show"}}{{else}}{{spnLocalize "SPN.Button.Hide"}}{{/if}}</button>
+            <button type="button" class="spn-sidebar__eye" data-action="toggle-track" data-actor-uuid="{{this.actorUuid}}" data-hidden="{{this.hidden}}" aria-label="{{#if this.hidden}}{{spnLocalize "SPN.Button.Show"}}{{else}}{{spnLocalize "SPN.Button.Hide"}}{{/if}}" title="{{#if this.hidden}}{{spnLocalize "SPN.Tooltip.ShowActor"}}{{else}}{{spnLocalize "SPN.Tooltip.HideActor"}}{{/if}}"><i class="fa-solid {{#if this.hidden}}fa-eye-slash{{else}}fa-eye{{/if}}"></i></button>
           </div>
         </div>
         {{/each}}

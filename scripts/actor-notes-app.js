@@ -10,7 +10,7 @@ import {
 import { getSetting } from "./settings.js";
 import { promptNoteEditor } from "./quick-note-dialog.js";
 import { countFeature } from "./usage.mjs";
-import { addSettingsGear, getActorImage, localize, prepareNoteForDisplay, renderAppTemplate, tagOptions } from "./utils.js";
+import { addSettingsGear, getActorImage, hasTag, localize, noteSearchText, prepareNoteForDisplay, renderAppTemplate, tagOptions } from "./utils.js";
 import { getSavedWindowPosition, observeApplicationGeometry } from "./window-state.js";
 
 const ACTOR_NOTES_POSITION = { width: 680, height: 620 };
@@ -57,11 +57,10 @@ export class PlayerActorNotesApp extends foundry.applications.api.ApplicationV2 
     const rawNotes = getActorNotes(this.actor).filter((note) => {
       if (this.filters.tab !== "all" && note.status !== this.filters.tab) return false;
       if (this.filters.hideArchived && note.status === NOTE_STATUSES.ARCHIVED && this.filters.tab !== NOTE_STATUSES.ARCHIVED) return false;
-      if (this.filters.tagFilter !== "all" && !(note.tags ?? []).includes(this.filters.tagFilter)) return false;
+      if (this.filters.tagFilter !== "all" && !hasTag(note.tags, this.filters.tagFilter)) return false;
       if (this.filters.priorityFilter !== "all" && note.priority !== this.filters.priorityFilter) return false;
       if (this.filters.search) {
-        const haystack = [note.title, note.body, ...(note.tags ?? [])].join(" ").toLowerCase();
-        if (!haystack.includes(this.filters.search.toLowerCase())) return false;
+        if (!noteSearchText(note).includes(this.filters.search.toLowerCase())) return false;
       }
       return true;
     });
